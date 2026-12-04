@@ -1,6 +1,11 @@
-# AI skills, rules, workflows & graph output
+# AI skills, rules, workflows, handoff & graph output
 .agent/
 .agents/
+.opencode/
+AGENTS.md
+TODO.md
+progres.md
+opencode.json
 graphify-out/
 
 # Local secrets / dart-define env files
