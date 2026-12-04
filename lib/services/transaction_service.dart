@@ -2,7 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models.dart';
 
 class TransactionService {
-  final SupabaseClient _client = Supabase.instance.client;
+  SupabaseClient get _client => Supabase.instance.client;
 
   Future<List<TransactionItem>> getAll({
     DateTime? startDate,
@@ -20,7 +20,7 @@ class TransactionService {
       query = query.lte('transaction_date', _dateToString(endDate));
     }
     if (walletId != null) {
-      query = query.eq('wallet_id', walletId);
+      query = query.or('wallet_id.eq.$walletId,target_wallet_id.eq.$walletId');
     }
     if (categoryId != null) {
       query = query.eq('category_id', categoryId);
@@ -29,7 +29,9 @@ class TransactionService {
       query = query.eq('type', type);
     }
 
-    final res = await query.order('transaction_date', ascending: false);
+    final res = await query
+        .order('transaction_date', ascending: false)
+        .order('created_at', ascending: false);
     return (res as List<dynamic>).map((e) => TransactionItem.fromJson(e as Map<String, dynamic>)).toList();
   }
 

@@ -8,6 +8,7 @@ final NumberFormat _rupiahFormatter = NumberFormat.currency(
 );
 
 final DateFormat _dateFormatter = DateFormat('d MMM yyyy', 'id_ID');
+final DateFormat _monthYearFormatter = DateFormat('MMMM yyyy', 'id_ID');
 
 String formatRupiah(num amount) {
   final formatted = _rupiahFormatter.format(amount.abs());
@@ -15,6 +16,9 @@ String formatRupiah(num amount) {
 }
 
 String formatIndonesianDate(DateTime date) => _dateFormatter.format(date);
+
+String formatIndonesianMonthYear(DateTime date) =>
+    _monthYearFormatter.format(date);
 
 void showAppSnackBar(
   BuildContext context,

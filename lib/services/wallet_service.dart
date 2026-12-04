@@ -2,7 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models.dart';
 
 class WalletService {
-  final SupabaseClient _client = Supabase.instance.client;
+  SupabaseClient get _client => Supabase.instance.client;
 
   Future<List<Wallet>> getAll() async {
     final res = await _client
@@ -36,7 +36,10 @@ class WalletService {
   }
 
   Future<List<WalletBalance>> getBalances() async {
-    final res = await _client.from('wallet_balances').select();
+    final res = await _client
+        .from('wallet_balances')
+        .select()
+        .order('name', ascending: true);
     return (res as List<dynamic>).map((e) => WalletBalance.fromJson(e as Map<String, dynamic>)).toList();
   }
 }
