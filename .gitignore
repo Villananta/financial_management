@@ -1,0 +1,4 @@
+# AI skills, rules, workflows & graph output
+.agent/
+.agents/
+graphify-out/
