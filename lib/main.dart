@@ -30,6 +30,7 @@ class FinanceApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.light,
       home: supabaseReady ? const _AuthGate() : const _MissingConfigScreen(),
     );
   }

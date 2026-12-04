@@ -157,6 +157,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
               children: [
                 // Bento Hero Tile
                 BentoGlassBox(
+                  tint: BentoTint.yellow,
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFFFFF44F), Color(0xFFE7DF34)],
+                  ),
                   borderRadius: 24,
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -168,7 +174,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           Text(
                             'SALDO TOTAL GABUNGAN',
                             style: theme.textTheme.labelSmall?.copyWith(
-                              color: muted,
+                              color: ink,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.4,
                             ),
@@ -179,7 +185,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: FinanceColors.brutalYellow(context),
+                              color: const Color(0xFFFFFDF5),
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(color: border, width: 2),
                             ),
@@ -201,17 +207,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).brightness == Brightness.dark
-                              ? const Color(0xFF713F12).withValues(alpha: 0.72)
-                              : FinanceColors.brutalYellow(context),
+                          color: const Color(0xFFFFF8C5).withValues(alpha: 0.92),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: border, width: 2),
-                          boxShadow: [
-                            BoxShadow(
-                              color: FinanceColors.shadow(context),
-                              offset: const Offset(2, 2),
-                            ),
-                          ],
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -185,7 +185,7 @@ class _BentoHeader extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final headerBg = isDark
         ? const Color(0xFF0F172A).withValues(alpha: 0.78)
-        : const Color(0xFFF3F4F6).withValues(alpha: 0.74);
+        : const Color(0xFFFFFDF5).withValues(alpha: 0.88);
     final border = FinanceColors.border(context);
     final ink = FinanceColors.slateInk(context);
 
@@ -273,7 +273,7 @@ class _HeaderCircleAction extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bg = isDark
         ? const Color(0xFF1E293B).withValues(alpha: 0.78)
-        : Colors.white.withValues(alpha: 0.72);
+        : FinanceColors.transferContainer(context);
     final border = FinanceColors.border(context);
 
     return Tooltip(
@@ -283,7 +283,7 @@ class _HeaderCircleAction extends StatelessWidget {
         height: 48,
         decoration: BoxDecoration(
           color: bg,
-          shape: BoxShape.circle,
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: border, width: 2),
           boxShadow: [
             BoxShadow(
@@ -295,7 +295,7 @@ class _HeaderCircleAction extends StatelessWidget {
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
-            customBorder: const CircleBorder(),
+            borderRadius: BorderRadius.circular(12),
             onTap: onTap,
             child: Center(
               child: isLoading

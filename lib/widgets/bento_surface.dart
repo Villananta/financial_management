@@ -28,14 +28,15 @@ class BentoCanvas extends StatelessWidget {
                 colors: [Color(0xFF0B1120), Color(0xFF0F172A)],
               )
             : const LinearGradient(
-                begin: Alignment(-0.7, -1.0),
-                end: Alignment(0.7, 1.0),
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
                 colors: [
-                  Color(0xFFFFFDF2),
-                  Color(0xFFEEF7FF),
-                  Color(0xFFF0FDF4),
+                  Color(0xFFFFFCE0),
+                  Color(0xFFDDF5EE),
+                  Color(0xFFD6EEFF),
+                  Color(0xFFFCE7EE),
                 ],
-                stops: [0.0, 0.55, 1.0],
+                stops: [0.0, 0.35, 0.70, 1.0],
               ),
       ),
       child: Stack(
@@ -62,19 +63,24 @@ class _MeshBackdropPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final blobs = [
       (
-        Offset(size.width * 0.10, size.height * 0.10),
-        size.shortestSide * 0.62,
-        const Color(0xFFFFE600).withValues(alpha: isDark ? 0.12 : 0.35),
+        Offset(size.width * 0.12, size.height * 0.12),
+        size.shortestSide * 0.68,
+        const Color(0xFFFFE600).withValues(alpha: isDark ? 0.12 : 0.45),
       ),
       (
-        Offset(size.width * 0.90, size.height * 0.15),
-        size.shortestSide * 0.60,
-        const Color(0xFF38BDF8).withValues(alpha: isDark ? 0.16 : 0.32),
+        Offset(size.width * 0.92, size.height * 0.25),
+        size.shortestSide * 0.65,
+        const Color(0xFF38BDF8).withValues(alpha: isDark ? 0.16 : 0.42),
       ),
       (
-        Offset(size.width * 0.20, size.height * 0.85),
-        size.shortestSide * 0.62,
-        const Color(0xFF34D399).withValues(alpha: isDark ? 0.14 : 0.28),
+        Offset(size.width * 0.15, size.height * 0.60),
+        size.shortestSide * 0.66,
+        const Color(0xFF34D399).withValues(alpha: isDark ? 0.14 : 0.38),
+      ),
+      (
+        Offset(size.width * 0.85, size.height * 0.88),
+        size.shortestSide * 0.65,
+        const Color(0xFFF9A8D4).withValues(alpha: isDark ? 0.12 : 0.40),
       ),
     ];
 
@@ -98,6 +104,7 @@ class BentoGlassBox extends StatefulWidget {
     super.key,
     required this.child,
     this.tint = BentoTint.neutral,
+    this.gradient,
     this.borderRadius = 20,
     this.shadowOffset = 4,
     this.padding = const EdgeInsets.all(16),
@@ -108,6 +115,7 @@ class BentoGlassBox extends StatefulWidget {
 
   final Widget child;
   final BentoTint tint;
+  final Gradient? gradient;
   final double borderRadius;
   final double shadowOffset;
   final EdgeInsetsGeometry padding;
@@ -134,11 +142,11 @@ class _BentoGlassBoxState extends State<BentoGlassBox> {
       };
     }
     return switch (widget.tint) {
-      BentoTint.neutral => Colors.white.withValues(alpha: 0.72),
-      BentoTint.sky => const Color(0xFFBAE6FD).withValues(alpha: 0.78),
-      BentoTint.mint => const Color(0xFFA7F3D0).withValues(alpha: 0.78),
-      BentoTint.coral => const Color(0xFFFECDD3).withValues(alpha: 0.78),
-      BentoTint.yellow => const Color(0xFFFFE600).withValues(alpha: 0.85),
+      BentoTint.neutral => Colors.white.withValues(alpha: 0.80),
+      BentoTint.sky => const Color(0xFFBAE6FD).withValues(alpha: 0.84),
+      BentoTint.mint => const Color(0xFFA7F3D0).withValues(alpha: 0.84),
+      BentoTint.coral => const Color(0xFFFECDD3).withValues(alpha: 0.84),
+      BentoTint.yellow => const Color(0xFFFFE600).withValues(alpha: 0.90),
     };
   }
 
@@ -170,7 +178,8 @@ class _BentoGlassBoxState extends State<BentoGlassBox> {
           filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: _surfaceColor(context),
+              color: widget.gradient == null ? _surfaceColor(context) : null,
+              gradient: widget.gradient,
               borderRadius: radius,
               border: Border.all(color: borderColor, width: 2),
             ),

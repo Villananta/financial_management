@@ -53,11 +53,11 @@ class FinanceColors {
       _isDark(context) ? const Color(0xFFBAE6FD) : const Color(0xFF000000);
 
   static Color txTypeColor(BuildContext context, String type) => switch (type) {
-        'income' => income(context),
-        'expense' => expense(context),
-        'transfer' => transfer(context),
-        _ => slateInk(context),
-      };
+    'income' => income(context),
+    'expense' => expense(context),
+    'transfer' => transfer(context),
+    _ => slateInk(context),
+  };
 
   static Color txContainerColor(BuildContext context, String type) =>
       switch (type) {
@@ -77,48 +77,46 @@ class FinanceColors {
 }
 
 String walletTypeLabel(String type) => switch (type) {
-      'cash' => 'Uang Tunai',
-      'bank' => 'Bank',
-      'ewallet' => 'E-Wallet',
-      _ => type,
-    };
+  'cash' => 'Uang Tunai',
+  'bank' => 'Bank',
+  'ewallet' => 'E-Wallet',
+  _ => type,
+};
 
 IconData walletTypeIcon(String type) => switch (type) {
-      'cash' => Icons.payments_outlined,
-      'bank' => Icons.account_balance_outlined,
-      'ewallet' => Icons.smartphone_outlined,
-      _ => Icons.account_balance_wallet_outlined,
-    };
+  'cash' => Icons.payments_outlined,
+  'bank' => Icons.account_balance_outlined,
+  'ewallet' => Icons.smartphone_outlined,
+  _ => Icons.account_balance_wallet_outlined,
+};
 
 Color walletTypeBg(BuildContext context, String type) => switch (type) {
-      'cash' => Theme.of(context).brightness == Brightness.dark
-          ? const Color(0xFF1E293B)
-          : const Color(0xFFEFF6FF),
+      'cash' => FinanceColors.brutalYellow(context),
       'bank' => FinanceColors.transferContainer(context),
       'ewallet' => FinanceColors.incomeContainer(context),
       _ => FinanceColors.transferContainer(context),
     };
 
 Color walletTypeFg(BuildContext context, String type) => switch (type) {
-      'cash' => FinanceColors.slateInk(context),
-      'bank' => FinanceColors.onTransferContainer(context),
-      'ewallet' => FinanceColors.onIncomeContainer(context),
-      _ => FinanceColors.onTransferContainer(context),
-    };
+  'cash' => FinanceColors.slateInk(context),
+  'bank' => FinanceColors.onTransferContainer(context),
+  'ewallet' => FinanceColors.onIncomeContainer(context),
+  _ => FinanceColors.onTransferContainer(context),
+};
 
 String txTypeLabel(String type) => switch (type) {
-      'income' => 'Pemasukan',
-      'expense' => 'Pengeluaran',
-      'transfer' => 'Transfer',
-      _ => type,
-    };
+  'income' => 'Pemasukan',
+  'expense' => 'Pengeluaran',
+  'transfer' => 'Transfer',
+  _ => type,
+};
 
 IconData txTypeIcon(String type) => switch (type) {
-      'income' => Icons.north_east_rounded,
-      'expense' => Icons.south_east_rounded,
-      'transfer' => Icons.swap_horiz_rounded,
-      _ => Icons.receipt_long_outlined,
-    };
+  'income' => Icons.north_east_rounded,
+  'expense' => Icons.south_east_rounded,
+  'transfer' => Icons.swap_horiz_rounded,
+  _ => Icons.receipt_long_outlined,
+};
 
 const Map<String, IconData> kCategoryIcons = {
   'category': Icons.category_outlined,
@@ -147,16 +145,15 @@ TextStyle monoAmountStyle(
   BuildContext context, {
   double fontSize = 15,
   Color? color,
-}) =>
-    TextStyle(
-      fontFamily: 'monospace',
-      fontFamilyFallback: const ['Red Hat Mono', 'Roboto Mono', 'monospace'],
-      fontSize: fontSize,
-      fontWeight: FontWeight.w700,
-      letterSpacing: -0.2,
-      fontFeatures: const [FontFeature.tabularFigures()],
-      color: color ?? FinanceColors.slateInk(context),
-    );
+}) => TextStyle(
+  fontFamily: 'monospace',
+  fontFamilyFallback: const ['Red Hat Mono', 'Roboto Mono', 'monospace'],
+  fontSize: fontSize,
+  fontWeight: FontWeight.w700,
+  letterSpacing: -0.2,
+  fontFeatures: const [FontFeature.tabularFigures()],
+  color: color ?? FinanceColors.slateInk(context),
+);
 
 /// Parses numeric text accepting digits, `.`, or `,` decimal separators.
 double? parsePositiveAmount(String raw) {
