@@ -3,32 +3,36 @@ import 'package:material_ui/material_ui.dart';
 class AppTheme {
   AppTheme._();
 
-  static const Color bentoBg = Color(0xFFF3F4F6);
-  static const Color bentoSlate = Color(0xFF0F172A);
-  static const Color bentoMuted = Color(0xFF334155);
-  static const Color bentoIndigo = Color(0xFF4F46E5);
-  static const Color bentoIndigoSoft = Color(0xFFE0E7FF);
-  static const Color bentoOnIndigoSoft = Color(0xFF312E81);
+  static const Color ink = Color(0xFF000000);
+  static const Color inkMuted = Color(0xFF1E293B);
+  static const Color canvasBase = Color(0xFFEFF6FF);
+  static const Color brutalYellow = Color(0xFFFFE600);
+  static const Color brutalMint = Color(0xFFA7F3D0);
+  static const Color brutalCoral = Color(0xFFFECDD3);
+  static const Color brutalSky = Color(0xFFBAE6FD);
+  static const Color income = Color(0xFF006C4A);
+  static const Color expense = Color(0xFF9B000D);
+  static const Color transfer = Color(0xFF1D4ED8);
 
   static ThemeData light() {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: bentoIndigo,
-      primary: bentoIndigo,
+      seedColor: transfer,
+      primary: transfer,
       onPrimary: Colors.white,
-      primaryContainer: bentoIndigoSoft,
-      onPrimaryContainer: bentoOnIndigoSoft,
-      secondary: const Color(0xFF006C4A),
+      primaryContainer: brutalSky,
+      onPrimaryContainer: ink,
+      secondary: income,
       onSecondary: Colors.white,
-      secondaryContainer: const Color(0xFFD1FAE5),
-      onSecondaryContainer: const Color(0xFF003825),
-      error: const Color(0xFF9B000D),
+      secondaryContainer: brutalMint,
+      onSecondaryContainer: ink,
+      error: expense,
       onError: Colors.white,
-      errorContainer: const Color(0xFFFFE4E6),
-      onErrorContainer: const Color(0xFF690005),
-      surface: bentoBg,
-      onSurface: bentoSlate,
-      onSurfaceVariant: bentoMuted,
-      outline: bentoSlate,
+      errorContainer: brutalCoral,
+      onErrorContainer: ink,
+      surface: canvasBase,
+      onSurface: ink,
+      onSurfaceVariant: inkMuted,
+      outline: ink,
       brightness: Brightness.light,
     );
 
@@ -37,19 +41,19 @@ class AppTheme {
 
   static ThemeData dark() {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: bentoIndigo,
-      primary: const Color(0xFF818CF8),
-      onPrimary: bentoSlate,
-      primaryContainer: const Color(0xFF312E81),
-      onPrimaryContainer: bentoIndigoSoft,
+      seedColor: transfer,
+      primary: const Color(0xFF60A5FA),
+      onPrimary: ink,
+      primaryContainer: const Color(0xFF1E3A8A),
+      onPrimaryContainer: brutalSky,
       secondary: const Color(0xFF34D399),
-      onSecondary: bentoSlate,
+      onSecondary: ink,
       secondaryContainer: const Color(0xFF064E3B),
-      onSecondaryContainer: const Color(0xFFD1FAE5),
+      onSecondaryContainer: brutalMint,
       error: const Color(0xFFF87171),
-      onError: bentoSlate,
+      onError: ink,
       errorContainer: const Color(0xFF7F1D1D),
-      onErrorContainer: const Color(0xFFFFE4E6),
+      onErrorContainer: brutalCoral,
       surface: const Color(0xFF0B1120),
       onSurface: const Color(0xFFF8FAFC),
       onSurfaceVariant: const Color(0xFFCBD5E1),
@@ -61,11 +65,10 @@ class AppTheme {
   }
 
   static ThemeData _buildTheme(ColorScheme colorScheme, {required bool isDark}) {
-    final borderColor =
-        isDark ? const Color(0xFFCBD5E1) : bentoSlate;
+    final borderColor = isDark ? const Color(0xFFCBD5E1) : ink;
     final fillColor = isDark
         ? const Color(0xFF1E293B).withValues(alpha: 0.78)
-        : Colors.white.withValues(alpha: 0.84);
+        : Colors.white.withValues(alpha: 0.82);
 
     return ThemeData(
       useMaterial3: true,

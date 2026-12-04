@@ -179,8 +179,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: FinanceColors.transferContainer(context),
-                              borderRadius: BorderRadius.circular(999),
+                              color: FinanceColors.brutalYellow(context),
+                              borderRadius: BorderRadius.circular(8),
                               border: Border.all(color: border, width: 2),
                             ),
                             child: Text(
@@ -188,8 +188,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color:
-                                    FinanceColors.onTransferContainer(context),
+                                color: ink,
                               ),
                             ),
                           ),
@@ -203,10 +202,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: Theme.of(context).brightness == Brightness.dark
-                              ? const Color(0xFF0F172A).withValues(alpha: 0.85)
-                              : Colors.white.withValues(alpha: 0.82),
+                              ? const Color(0xFF713F12).withValues(alpha: 0.72)
+                              : FinanceColors.brutalYellow(context),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: border, width: 2),
+                          boxShadow: [
+                            BoxShadow(
+                              color: FinanceColors.shadow(context),
+                              offset: const Offset(2, 2),
+                            ),
+                          ],
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -228,7 +233,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             const SizedBox(width: 8),
                             Icon(
                               Icons.verified_user_outlined,
-                              color: FinanceColors.indigo(context),
+                              color: ink,
                               size: 22,
                             ),
                           ],
@@ -280,7 +285,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       Expanded(
                         child: BentoGlassBox(
-                          tint: BentoTint.indigo,
+                          tint: BentoTint.sky,
                           borderRadius: 20,
                           padding: const EdgeInsets.all(14),
                           onTap: () => widget.onOpenHistory(),
@@ -351,7 +356,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 labelColor:
                                     FinanceColors.onExpenseContainer(context),
                                 icon: Icons.south_east_rounded,
-                                tint: BentoTint.rose,
+                                tint: BentoTint.coral,
                                 onTap: () =>
                                     widget.onOpenHistory(type: 'expense'),
                               ),

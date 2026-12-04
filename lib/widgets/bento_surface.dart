@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../utils/finance_ui.dart';
 
-enum BentoTint { neutral, indigo, mint, rose }
+enum BentoTint { neutral, sky, mint, coral, yellow }
 
-/// Soft pastel radial gradient canvas backing all frosted-glass Bento cards.
+/// Gradient mesh backdrop matching the 10-token Neo-Brutalism × Glassmorphism palette.
 class BentoCanvas extends StatelessWidget {
   const BentoCanvas({
     super.key,
@@ -18,10 +18,26 @@ class BentoCanvas extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final baseColor = isDark ? const Color(0xFF0B1120) : const Color(0xFFF3F4F6);
 
     return DecoratedBox(
-      decoration: BoxDecoration(color: baseColor),
+      decoration: BoxDecoration(
+        gradient: isDark
+            ? const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF0B1120), Color(0xFF0F172A)],
+              )
+            : const LinearGradient(
+                begin: Alignment(-0.7, -1.0),
+                end: Alignment(0.7, 1.0),
+                colors: [
+                  Color(0xFFFFFDF2),
+                  Color(0xFFEEF7FF),
+                  Color(0xFFF0FDF4),
+                ],
+                stops: [0.0, 0.55, 1.0],
+              ),
+      ),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -46,24 +62,19 @@ class _MeshBackdropPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final blobs = [
       (
-        Offset(size.width * 0.14, size.height * 0.10),
-        size.shortestSide * 0.55,
-        const Color(0xFF4F46E5).withValues(alpha: isDark ? 0.24 : 0.18),
+        Offset(size.width * 0.10, size.height * 0.10),
+        size.shortestSide * 0.62,
+        const Color(0xFFFFE600).withValues(alpha: isDark ? 0.12 : 0.35),
       ),
       (
-        Offset(size.width * 0.86, size.height * 0.24),
-        size.shortestSide * 0.55,
-        const Color(0xFF10B981).withValues(alpha: isDark ? 0.16 : 0.15),
+        Offset(size.width * 0.90, size.height * 0.15),
+        size.shortestSide * 0.60,
+        const Color(0xFF38BDF8).withValues(alpha: isDark ? 0.16 : 0.32),
       ),
       (
-        Offset(size.width * 0.20, size.height * 0.68),
-        size.shortestSide * 0.58,
-        const Color(0xFF38BDF8).withValues(alpha: isDark ? 0.16 : 0.18),
-      ),
-      (
-        Offset(size.width * 0.84, size.height * 0.86),
-        size.shortestSide * 0.52,
-        const Color(0xFF6366F1).withValues(alpha: isDark ? 0.18 : 0.14),
+        Offset(size.width * 0.20, size.height * 0.85),
+        size.shortestSide * 0.62,
+        const Color(0xFF34D399).withValues(alpha: isDark ? 0.14 : 0.28),
       ),
     ];
 
@@ -81,14 +92,14 @@ class _MeshBackdropPainter extends CustomPainter {
       oldDelegate.isDark != isDark;
 }
 
-/// Hybrid Bento × Neo-Brutalist × Frosted Glass card container with press physics.
+/// Frosted glass Bento card with crisp 2px ink border and hard offset shadow.
 class BentoGlassBox extends StatefulWidget {
   const BentoGlassBox({
     super.key,
     required this.child,
     this.tint = BentoTint.neutral,
     this.borderRadius = 20,
-    this.shadowOffset = 3,
+    this.shadowOffset = 4,
     this.padding = const EdgeInsets.all(16),
     this.onTap,
     this.onLongPress,
@@ -116,16 +127,18 @@ class _BentoGlassBoxState extends State<BentoGlassBox> {
     if (isDark) {
       return switch (widget.tint) {
         BentoTint.neutral => const Color(0xFF1E293B).withValues(alpha: 0.72),
-        BentoTint.indigo => const Color(0xFF312E81).withValues(alpha: 0.65),
-        BentoTint.mint => const Color(0xFF064E3B).withValues(alpha: 0.65),
-        BentoTint.rose => const Color(0xFF7F1D1D).withValues(alpha: 0.65),
+        BentoTint.sky => const Color(0xFF1E3A8A).withValues(alpha: 0.68),
+        BentoTint.mint => const Color(0xFF064E3B).withValues(alpha: 0.68),
+        BentoTint.coral => const Color(0xFF7F1D1D).withValues(alpha: 0.68),
+        BentoTint.yellow => const Color(0xFF713F12).withValues(alpha: 0.72),
       };
     }
     return switch (widget.tint) {
-      BentoTint.neutral => Colors.white.withValues(alpha: 0.70),
-      BentoTint.indigo => const Color(0xFFE0E7FF).withValues(alpha: 0.74),
-      BentoTint.mint => const Color(0xFFD1FAE5).withValues(alpha: 0.76),
-      BentoTint.rose => const Color(0xFFFFE4E6).withValues(alpha: 0.76),
+      BentoTint.neutral => Colors.white.withValues(alpha: 0.72),
+      BentoTint.sky => const Color(0xFFBAE6FD).withValues(alpha: 0.78),
+      BentoTint.mint => const Color(0xFFA7F3D0).withValues(alpha: 0.78),
+      BentoTint.coral => const Color(0xFFFECDD3).withValues(alpha: 0.78),
+      BentoTint.yellow => const Color(0xFFFFE600).withValues(alpha: 0.85),
     };
   }
 
@@ -154,7 +167,7 @@ class _BentoGlassBoxState extends State<BentoGlassBox> {
       child: ClipRRect(
         borderRadius: radius,
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: _surfaceColor(context),

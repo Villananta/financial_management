@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Semantic colors matching the Bento × Brutal × Glass palette in light & dark modes.
+/// Semantic colors matching the 10-token Neo-Brutalism × Glassmorphism palette.
 class FinanceColors {
   FinanceColors._();
 
@@ -8,46 +8,49 @@ class FinanceColors {
       Theme.of(context).brightness == Brightness.dark;
 
   static Color slateInk(BuildContext context) =>
-      _isDark(context) ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A);
+      _isDark(context) ? const Color(0xFFF8FAFC) : const Color(0xFF000000);
 
   static Color border(BuildContext context) =>
-      _isDark(context) ? const Color(0xFF94A3B8) : const Color(0xFF0F172A);
+      _isDark(context) ? const Color(0xFFCBD5E1) : const Color(0xFF000000);
 
   static Color shadow(BuildContext context) =>
-      _isDark(context) ? const Color(0xFF020617) : const Color(0xFF0F172A);
+      _isDark(context) ? const Color(0xFF020617) : const Color(0xFF000000);
 
   static Color muted(BuildContext context) =>
-      _isDark(context) ? const Color(0xFFCBD5E1) : const Color(0xFF334155);
+      _isDark(context) ? const Color(0xFFCBD5E1) : const Color(0xFF1E293B);
 
   static Color indigo(BuildContext context) =>
-      _isDark(context) ? const Color(0xFF818CF8) : const Color(0xFF4F46E5);
+      _isDark(context) ? const Color(0xFF60A5FA) : const Color(0xFF1D4ED8);
+
+  static Color brutalYellow(BuildContext context) =>
+      _isDark(context) ? const Color(0xFFFACC15) : const Color(0xFFFFE600);
 
   static Color income(BuildContext context) =>
       _isDark(context) ? const Color(0xFF34D399) : const Color(0xFF006C4A);
 
   static Color incomeContainer(BuildContext context) =>
-      _isDark(context) ? const Color(0xFF064E3B) : const Color(0xFFD1FAE5);
+      _isDark(context) ? const Color(0xFF064E3B) : const Color(0xFFA7F3D0);
 
   static Color onIncomeContainer(BuildContext context) =>
-      _isDark(context) ? const Color(0xFFD1FAE5) : const Color(0xFF003825);
+      _isDark(context) ? const Color(0xFFA7F3D0) : const Color(0xFF000000);
 
   static Color expense(BuildContext context) =>
       _isDark(context) ? const Color(0xFFF87171) : const Color(0xFF9B000D);
 
   static Color expenseContainer(BuildContext context) =>
-      _isDark(context) ? const Color(0xFF7F1D1D) : const Color(0xFFFFE4E6);
+      _isDark(context) ? const Color(0xFF7F1D1D) : const Color(0xFFFECDD3);
 
   static Color onExpenseContainer(BuildContext context) =>
-      _isDark(context) ? const Color(0xFFFFE4E6) : const Color(0xFF690005);
+      _isDark(context) ? const Color(0xFFFECDD3) : const Color(0xFF000000);
 
   static Color transfer(BuildContext context) =>
-      _isDark(context) ? const Color(0xFF818CF8) : const Color(0xFF4F46E5);
+      _isDark(context) ? const Color(0xFF60A5FA) : const Color(0xFF1D4ED8);
 
   static Color transferContainer(BuildContext context) =>
-      _isDark(context) ? const Color(0xFF312E81) : const Color(0xFFE0E7FF);
+      _isDark(context) ? const Color(0xFF1E3A8A) : const Color(0xFFBAE6FD);
 
   static Color onTransferContainer(BuildContext context) =>
-      _isDark(context) ? const Color(0xFFE0E7FF) : const Color(0xFF312E81);
+      _isDark(context) ? const Color(0xFFBAE6FD) : const Color(0xFF000000);
 
   static Color txTypeColor(BuildContext context, String type) => switch (type) {
         'income' => income(context),
@@ -90,7 +93,7 @@ IconData walletTypeIcon(String type) => switch (type) {
 Color walletTypeBg(BuildContext context, String type) => switch (type) {
       'cash' => Theme.of(context).brightness == Brightness.dark
           ? const Color(0xFF1E293B)
-          : const Color(0xFFF3F4F6),
+          : const Color(0xFFEFF6FF),
       'bank' => FinanceColors.transferContainer(context),
       'ewallet' => FinanceColors.incomeContainer(context),
       _ => FinanceColors.transferContainer(context),

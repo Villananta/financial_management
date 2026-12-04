@@ -202,8 +202,8 @@ class _BentoHeader extends StatelessWidget {
             children: [
               BentoIconBadge(
                 icon: Icons.account_balance_wallet_outlined,
-                backgroundColor: FinanceColors.indigo(context),
-                iconColor: Colors.white,
+                backgroundColor: FinanceColors.brutalYellow(context),
+                iconColor: FinanceColors.slateInk(context),
                 withShadow: true,
               ),
               const SizedBox(width: 12),
@@ -393,8 +393,11 @@ class _DockNavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final border = FinanceColors.border(context);
-    final activeBg = FinanceColors.transferContainer(context);
-    final activeFg = FinanceColors.indigo(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final activeBg = isDark
+        ? const Color(0xFF713F12)
+        : FinanceColors.brutalYellow(context);
+    final activeFg = FinanceColors.slateInk(context);
     final muted = FinanceColors.muted(context);
 
     return Container(
