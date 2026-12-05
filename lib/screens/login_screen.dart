@@ -81,6 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 420),
                 child: BentoGlassBox(
+                  tint: BentoTint.yellow,
                   borderRadius: 24,
                   padding: const EdgeInsets.all(24),
                   child: Form(
@@ -91,8 +92,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         Center(
                           child: BentoIconBadge(
                             icon: Icons.account_balance_wallet_rounded,
-                            backgroundColor: FinanceColors.indigo(context),
-                            iconColor: Colors.white,
+                            backgroundColor: FinanceColors.brutalYellow(context),
+                            iconColor: FinanceColors.slateInk(context),
                             size: 56,
                             iconSize: 28,
                             withShadow: true,
@@ -122,9 +123,23 @@ class _LoginScreenState extends State<LoginScreen> {
                           textInputAction: TextInputAction.next,
                           autofillHints: const [AutofillHints.email],
                           enabled: !_isLoading,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             labelText: 'Email',
-                            prefixIcon: Icon(Icons.email_outlined),
+                            prefixIcon: Icon(Icons.email_outlined, color: FinanceColors.muted(context)),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: FinanceColors.indigo(context), width: 2),
+                            ),
+                            filled: true,
+                            fillColor: Colors.white.withValues(alpha: 0.9),
                           ),
                           validator: (value) {
                             final trimmed = value?.trim() ?? '';
@@ -148,7 +163,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           onFieldSubmitted: (_) => _isLoading ? null : _submit(),
                           decoration: InputDecoration(
                             labelText: 'Password',
-                            prefixIcon: const Icon(Icons.lock_outline),
+                            prefixIcon: Icon(Icons.lock_outline, color: FinanceColors.muted(context)),
                             suffixIcon: IconButton(
                               tooltip: _obscurePassword
                                   ? 'Tampilkan password'
@@ -162,8 +177,23 @@ class _LoginScreenState extends State<LoginScreen> {
                                 _obscurePassword
                                     ? Icons.visibility_outlined
                                     : Icons.visibility_off_outlined,
+                                color: FinanceColors.muted(context),
                               ),
                             ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10),
+                              borderSide: BorderSide(color: FinanceColors.indigo(context), width: 2),
+                            ),
+                            filled: true,
+                            fillColor: Colors.white.withValues(alpha: 0.9),
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {

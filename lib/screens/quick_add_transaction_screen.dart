@@ -236,10 +236,9 @@ class _QuickAddTransactionScreenState extends State<QuickAddTransactionScreen> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          backgroundColor: Theme.of(context).brightness == Brightness.dark
-              ? const Color(0xFF0F172A).withValues(alpha: 0.78)
-              : const Color(0xFFF3F4F6).withValues(alpha: 0.80),
+          backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
+          elevation: 0,
           shape: Border(
             bottom: BorderSide(color: FinanceColors.border(context), width: 2),
           ),
@@ -259,10 +258,13 @@ class _QuickAddTransactionScreenState extends State<QuickAddTransactionScreen> {
                       child: Padding(
                         padding: const EdgeInsets.all(24),
                         child: BentoGlassBox(
+                          tint: BentoTint.coral,
+                          borderRadius: 24,
+                          padding: const EdgeInsets.all(24),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(_loadError!, textAlign: TextAlign.center),
+                              Text(_loadError!, textAlign: TextAlign.center, style: TextStyle(color: FinanceColors.expense(context), fontWeight: FontWeight.w600)),
                               const SizedBox(height: 16),
                               BentoPushButton(
                                 label: 'Coba Lagi',
@@ -290,7 +292,35 @@ class _QuickAddTransactionScreenState extends State<QuickAddTransactionScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                              SegmentedButton<String>(
+                                  if (noWallets || needsTwoWallets)
+                                    BentoGlassBox(
+                                      tint: BentoTint.coral,
+                                      borderRadius: 16,
+                                      padding: const EdgeInsets.all(12),
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.warning_amber_rounded,
+                                            color: FinanceColors.expense(context),
+                                            size: 20,
+                                          ),
+                                          const SizedBox(width: 12),
+                                          Expanded(
+                                            child: Text(
+                                              noWallets
+                                                  ? 'Belum ada dompet. Tambahkan dompet di menu Kelola terlebih dahulu.'
+                                                  : 'Transfer butuh minimal 2 dompet berbeda. Tambahkan dompet lain di menu Kelola.',
+                                              style: TextStyle(
+                                                color: FinanceColors.expense(context),
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  if (noWallets || needsTwoWallets) const SizedBox(height: 16),
+                                  SegmentedButton<String>(
                                 segments: const [
                                   ButtonSegment(
                                     value: 'expense',
@@ -343,10 +373,24 @@ class _QuickAddTransactionScreenState extends State<QuickAddTransactionScreen> {
                                 ),
                                 textInputAction: TextInputAction.next,
                                 enabled: !_isSaving,
-                                decoration: const InputDecoration(
+                                decoration: InputDecoration(
                                   labelText: 'Nominal',
                                   prefixText: 'Rp ',
                                   hintText: '50000',
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: FinanceColors.indigo(context), width: 2),
+                                  ),
+                                  filled: true,
+                                  fillColor: Colors.white.withValues(alpha: 0.9),
                                 ),
                                 validator: (value) {
                                   if (parsePositiveAmount(value ?? '') ==
@@ -363,9 +407,21 @@ class _QuickAddTransactionScreenState extends State<QuickAddTransactionScreen> {
                                   labelText: _type == 'transfer'
                                       ? 'Dari Dompet'
                                       : 'Dompet',
-                                  prefixIcon: const Icon(
-                                    Icons.account_balance_wallet_outlined,
+                                  prefixIcon: Icon(Icons.account_balance_wallet_outlined, color: FinanceColors.muted(context)),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
                                   ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: FinanceColors.indigo(context), width: 2),
+                                  ),
+                                  filled: true,
+                                  fillColor: Colors.white.withValues(alpha: 0.9),
                                 ),
                                 items: _wallets
                                     .map(
@@ -398,9 +454,23 @@ class _QuickAddTransactionScreenState extends State<QuickAddTransactionScreen> {
                                 DropdownButtonFormField<String>(
                                   key: ValueKey('target_${_walletId ?? ''}'),
                                   initialValue: _targetWalletId,
-                                  decoration: const InputDecoration(
+                                  decoration: InputDecoration(
                                     labelText: 'Ke Dompet',
-                                    prefixIcon: Icon(Icons.login_rounded),
+                                    prefixIcon: Icon(Icons.login_rounded, color: FinanceColors.muted(context)),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: BorderSide(color: FinanceColors.indigo(context), width: 2),
+                                    ),
+                                    filled: true,
+                                    fillColor: Colors.white.withValues(alpha: 0.9),
                                   ),
                                   items: _wallets
                                       .where((w) => w.id != _walletId)
@@ -429,9 +499,23 @@ class _QuickAddTransactionScreenState extends State<QuickAddTransactionScreen> {
                                 DropdownButtonFormField<String?>(
                                   key: ValueKey('category_$_type'),
                                   initialValue: _categoryId,
-                                  decoration: const InputDecoration(
+                                  decoration: InputDecoration(
                                     labelText: 'Kategori (Opsional)',
-                                    prefixIcon: Icon(Icons.category_outlined),
+                                    prefixIcon: Icon(Icons.category_outlined, color: FinanceColors.muted(context)),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: BorderSide(color: FinanceColors.indigo(context), width: 2),
+                                    ),
+                                    filled: true,
+                                    fillColor: Colors.white.withValues(alpha: 0.9),
                                   ),
                                   items: [
                                     const DropdownMenuItem<String?>(
@@ -465,12 +549,23 @@ class _QuickAddTransactionScreenState extends State<QuickAddTransactionScreen> {
                                 borderRadius: BorderRadius.circular(12),
                                 onTap: _isSaving ? null : _pickDate,
                                 child: InputDecorator(
-                                  decoration: const InputDecoration(
+                                  decoration: InputDecoration(
                                     labelText: 'Tanggal Transaksi',
-                                    prefixIcon: Icon(Icons.calendar_today),
+                                    prefixIcon: Icon(Icons.calendar_today, color: FinanceColors.muted(context)),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                    ),
+                                    filled: true,
+                                    fillColor: Colors.white.withValues(alpha: 0.9),
                                   ),
                                   child: Text(
                                     formatIndonesianDate(_selectedDate),
+                                    style: TextStyle(color: FinanceColors.slateInk(context)),
                                   ),
                                 ),
                               ),
@@ -480,9 +575,23 @@ class _QuickAddTransactionScreenState extends State<QuickAddTransactionScreen> {
                                 textInputAction: TextInputAction.done,
                                 enabled: !_isSaving,
                                 maxLines: 2,
-                                decoration: const InputDecoration(
+                                decoration: InputDecoration(
                                   labelText: 'Catatan (Opsional)',
-                                  prefixIcon: Icon(Icons.notes_outlined),
+                                  prefixIcon: Icon(Icons.notes_outlined, color: FinanceColors.muted(context)),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: FinanceColors.border(context), width: 2),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(color: FinanceColors.indigo(context), width: 2),
+                                  ),
+                                  filled: true,
+                                  fillColor: Colors.white.withValues(alpha: 0.9),
                                 ),
                               ),
                               const SizedBox(height: 24),

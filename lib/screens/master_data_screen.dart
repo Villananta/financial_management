@@ -438,21 +438,15 @@ class _MasterDataScreenState extends State<MasterDataScreen> {
     final filteredCategories =
         _categories.where((c) => c.type == _categoryTypeFilter).toList();
 
-    final border = FinanceColors.border(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final tabBg = isDark
-        ? const Color(0xFF0F172A).withValues(alpha: 0.72)
-        : Colors.white.withValues(alpha: 0.72);
-
     return DefaultTabController(
       length: 2,
       child: Column(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              color: tabBg,
-              border: Border(bottom: BorderSide(color: border, width: 2)),
-            ),
+          BentoGlassBox(
+            tint: BentoTint.neutral,
+            borderRadius: 0,
+            shadowOffset: 0,
+            padding: EdgeInsets.zero,
             child: TabBar(
               indicatorColor: FinanceColors.indigo(context),
               indicatorWeight: 3,
@@ -471,17 +465,25 @@ class _MasterDataScreenState extends State<MasterDataScreen> {
                     ? Center(
                         child: Padding(
                           padding: const EdgeInsets.all(24),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(_loadError!, textAlign: TextAlign.center),
-                              const SizedBox(height: 16),
-                              FilledButton.icon(
-                                onPressed: _loadData,
-                                icon: const Icon(Icons.refresh),
-                                label: const Text('Coba Lagi'),
-                              ),
-                            ],
+                          child: BentoGlassBox(
+                            tint: BentoTint.coral,
+                            borderRadius: 24,
+                            padding: const EdgeInsets.all(24),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(_loadError!, textAlign: TextAlign.center, style: TextStyle(color: FinanceColors.expense(context), fontWeight: FontWeight.w600)),
+                                const SizedBox(height: 16),
+                                BentoPushButton(
+                                  label: 'Coba Lagi',
+                                  icon: Icons.refresh,
+                                  backgroundColor: FinanceColors.indigo(context),
+                                  foregroundColor: Colors.white,
+                                  verticalLayout: false,
+                                  onPressed: _loadData,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       )
@@ -521,13 +523,20 @@ class _MasterDataScreenState extends State<MasterDataScreen> {
         child: _wallets.isEmpty
             ? ListView(
                 padding: const EdgeInsets.all(24),
-                children: const [
-                  SizedBox(height: 60),
-                  Icon(Icons.account_balance_wallet_outlined, size: 56),
-                  SizedBox(height: 12),
+                children: [
+                  const SizedBox(height: 60),
+                  BentoIconBadge(
+                    icon: Icons.account_balance_wallet_outlined,
+                    backgroundColor: FinanceColors.transferContainer(context),
+                    iconColor: FinanceColors.onTransferContainer(context),
+                    size: 56,
+                    iconSize: 28,
+                  ),
+                  const SizedBox(height: 12),
                   Text(
                     'Belum ada dompet. Tekan "Tambah Dompet" untuk mulai.',
                     textAlign: TextAlign.center,
+                    style: TextStyle(color: FinanceColors.muted(context)),
                   ),
                 ],
               )
@@ -646,13 +655,22 @@ class _MasterDataScreenState extends State<MasterDataScreen> {
             ),
             const SizedBox(height: 16),
             if (filteredCategories.isEmpty)
-              const Padding(
-                padding: EdgeInsets.only(top: 48),
+              Padding(
+                padding: const EdgeInsets.only(top: 48),
                 child: Column(
                   children: [
-                    Icon(Icons.category_outlined, size: 56),
-                    SizedBox(height: 12),
-                    Text('Belum ada kategori untuk tipe ini.'),
+                    BentoIconBadge(
+                      icon: Icons.category_outlined,
+                      backgroundColor: FinanceColors.transferContainer(context),
+                      iconColor: FinanceColors.onTransferContainer(context),
+                      size: 56,
+                      iconSize: 28,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Belum ada kategori untuk tipe ini.',
+                      style: TextStyle(color: FinanceColors.muted(context)),
+                    ),
                   ],
                 ),
               )

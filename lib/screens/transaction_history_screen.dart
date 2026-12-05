@@ -4,6 +4,7 @@ import '../models.dart';
 import '../services.dart';
 import '../utils/finance_ui.dart';
 import '../utils/formatters.dart';
+import '../widgets/bento_surface.dart';
 import '../widgets/transaction_tile.dart';
 import 'quick_add_transaction_screen.dart';
 
@@ -183,147 +184,145 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final hasExtraFilter =
         _walletId != null || _categoryId != null || _type != null;
 
     final border = FinanceColors.border(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final filterBg = isDark
-        ? const Color(0xFF0F172A).withValues(alpha: 0.72)
-        : Colors.white.withValues(alpha: 0.72);
+    final ink = FinanceColors.slateInk(context);
+    final muted = FinanceColors.muted(context);
 
     return Column(
       children: [
-        Container(
-          decoration: BoxDecoration(
-            color: filterBg,
-            border: Border(bottom: BorderSide(color: border, width: 2)),
-          ),
+        BentoGlassBox(
+          tint: BentoTint.neutral,
+          borderRadius: 0,
+          shadowOffset: 0,
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  IconButton(
+                    tooltip: 'Bulan sebelumnya',
+                    onPressed: () => _shiftMonth(-1),
+                    icon: Icon(Icons.chevron_left, color: ink),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      final now = DateTime.now();
+                      setState(() {
+                        _selectedMonth = DateTime(now.year, now.month, 1);
+                      });
+                      _loadAll();
+                    },
+                    child: Text(
+                      formatIndonesianMonthYear(_selectedMonth),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: ink,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Bulan berikutnya',
+                    onPressed: () => _shiftMonth(1),
+                    icon: Icon(Icons.chevron_right, color: ink),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
                   children: [
-                    IconButton(
-                      tooltip: 'Bulan sebelumnya',
-                      onPressed: () => _shiftMonth(-1),
-                      icon: const Icon(Icons.chevron_left),
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        final now = DateTime.now();
-                        setState(() {
-                          _selectedMonth = DateTime(now.year, now.month, 1);
-                        });
-                        _loadAll();
-                      },
-                      child: Text(
-                        formatIndonesianMonthYear(_selectedMonth),
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
+                    _FilterChipDropdown<String?>(
+                      label: _type == null ? 'Tipe' : txTypeLabel(_type!),
+                      selected: _type != null,
+                      value: _type,
+                      items: const [
+                        DropdownMenuItem(value: null, child: Text('Semua Tipe')),
+                        DropdownMenuItem(
+                          value: 'expense',
+                          child: Text('Pengeluaran'),
                         ),
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'Bulan berikutnya',
-                      onPressed: () => _shiftMonth(1),
-                      icon: const Icon(Icons.chevron_right),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      _FilterChipDropdown<String?>(
-                        label: _type == null ? 'Tipe' : txTypeLabel(_type!),
-                        selected: _type != null,
-                        value: _type,
-                        items: const [
-                          DropdownMenuItem(value: null, child: Text('Semua Tipe')),
-                          DropdownMenuItem(
-                            value: 'expense',
-                            child: Text('Pengeluaran'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'income',
-                            child: Text('Pemasukan'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'transfer',
-                            child: Text('Transfer'),
-                          ),
-                        ],
-                        onChanged: (val) {
-                          setState(() => _type = val);
-                          _loadAll();
-                        },
-                      ),
-                      const SizedBox(width: 8),
-                      _FilterChipDropdown<String?>(
-                        label: _walletId == null
-                            ? 'Dompet'
-                            : (_walletMap[_walletId]?.name ?? 'Dompet'),
-                        selected: _walletId != null,
-                        value: _walletId,
-                        items: [
-                          const DropdownMenuItem(
-                            value: null,
-                            child: Text('Semua Dompet'),
-                          ),
-                          ..._wallets.map(
-                            (w) => DropdownMenuItem(
-                              value: w.id,
-                              child: Text(w.name),
-                            ),
-                          ),
-                        ],
-                        onChanged: (val) {
-                          setState(() => _walletId = val);
-                          _loadAll();
-                        },
-                      ),
-                      const SizedBox(width: 8),
-                      _FilterChipDropdown<String?>(
-                        label: _categoryId == null
-                            ? 'Kategori'
-                            : (_categoryMap[_categoryId]?.name ?? 'Kategori'),
-                        selected: _categoryId != null,
-                        value: _categoryId,
-                        items: [
-                          const DropdownMenuItem(
-                            value: null,
-                            child: Text('Semua Kategori'),
-                          ),
-                          ..._categories.map(
-                            (c) => DropdownMenuItem(
-                              value: c.id,
-                              child: Text(c.name),
-                            ),
-                          ),
-                        ],
-                        onChanged: (val) {
-                          setState(() => _categoryId = val);
-                          _loadAll();
-                        },
-                      ),
-                      if (hasExtraFilter) ...[
-                        const SizedBox(width: 8),
-                        ActionChip(
-                          avatar: const Icon(Icons.close, size: 16),
-                          label: const Text('Reset'),
-                          side: BorderSide(color: border, width: 1.5),
-                          onPressed: _resetFilters,
+                        DropdownMenuItem(
+                          value: 'income',
+                          child: Text('Pemasukan'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'transfer',
+                          child: Text('Transfer'),
                         ),
                       ],
+                      onChanged: (val) {
+                        setState(() => _type = val);
+                        _loadAll();
+                      },
+                    ),
+                    const SizedBox(width: 8),
+                    _FilterChipDropdown<String?>(
+                      label: _walletId == null
+                          ? 'Dompet'
+                          : (_walletMap[_walletId]?.name ?? 'Dompet'),
+                      selected: _walletId != null,
+                      value: _walletId,
+                      items: [
+                        const DropdownMenuItem(
+                          value: null,
+                          child: Text('Semua Dompet'),
+                        ),
+                        ..._wallets.map(
+                          (w) => DropdownMenuItem(
+                            value: w.id,
+                            child: Text(w.name),
+                          ),
+                        ),
+                      ],
+                      onChanged: (val) {
+                        setState(() => _walletId = val);
+                        _loadAll();
+                      },
+                    ),
+                    const SizedBox(width: 8),
+                    _FilterChipDropdown<String?>(
+                      label: _categoryId == null
+                          ? 'Kategori'
+                          : (_categoryMap[_categoryId]?.name ?? 'Kategori'),
+                      selected: _categoryId != null,
+                      value: _categoryId,
+                      items: [
+                        const DropdownMenuItem(
+                          value: null,
+                          child: Text('Semua Kategori'),
+                        ),
+                        ..._categories.map(
+                          (c) => DropdownMenuItem(
+                            value: c.id,
+                            child: Text(c.name),
+                          ),
+                        ),
+                      ],
+                      onChanged: (val) {
+                        setState(() => _categoryId = val);
+                        _loadAll();
+                      },
+                    ),
+                    if (hasExtraFilter) ...[
+                      const SizedBox(width: 8),
+                      ActionChip(
+                        avatar: Icon(Icons.close, size: 16, color: muted),
+                        label: Text('Reset', style: TextStyle(color: ink, fontWeight: FontWeight.w600)),
+                        side: BorderSide(color: border, width: 1.5),
+                        backgroundColor: Colors.white.withValues(alpha: 0.8),
+                        onPressed: _resetFilters,
+                      ),
                     ],
-                  ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
+          ),
         ),
         Expanded(
           child: _isLoading
@@ -332,17 +331,25 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(24),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(_loadError!, textAlign: TextAlign.center),
-                            const SizedBox(height: 16),
-                            FilledButton.icon(
-                              onPressed: _loadAll,
-                              icon: const Icon(Icons.refresh),
-                              label: const Text('Coba Lagi'),
-                            ),
-                          ],
+                        child: BentoGlassBox(
+                          tint: BentoTint.coral,
+                          borderRadius: 24,
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(_loadError!, textAlign: TextAlign.center, style: TextStyle(color: FinanceColors.expense(context), fontWeight: FontWeight.w600)),
+                              const SizedBox(height: 16),
+                              BentoPushButton(
+                                label: 'Coba Lagi',
+                                icon: Icons.refresh,
+                                backgroundColor: FinanceColors.indigo(context),
+                                foregroundColor: Colors.white,
+                                verticalLayout: false,
+                                onPressed: _loadAll,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     )
@@ -353,25 +360,32 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                               padding: const EdgeInsets.all(24),
                               children: [
                                 const SizedBox(height: 56),
-                                Icon(
-                                  Icons.receipt_long_outlined,
+                                BentoIconBadge(
+                                  icon: Icons.receipt_long_outlined,
+                                  backgroundColor: FinanceColors.transferContainer(context),
+                                  iconColor: FinanceColors.onTransferContainer(context),
                                   size: 56,
-                                  color: colors.onSurfaceVariant,
+                                  iconSize: 28,
                                 ),
                                 const SizedBox(height: 12),
                                 Text(
                                   'Belum ada transaksi pada periode atau filter ini.',
                                   textAlign: TextAlign.center,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: colors.onSurfaceVariant,
+                                  style: TextStyle(
+                                    color: FinanceColors.muted(context),
+                                    fontSize: 15,
                                   ),
                                 ),
                                 if (hasExtraFilter) ...[
                                   const SizedBox(height: 16),
                                   Center(
-                                    child: OutlinedButton(
+                                    child: BentoPushButton(
+                                      label: 'Reset Filter',
+                                      icon: Icons.filter_alt_off_rounded,
+                                      backgroundColor: FinanceColors.indigo(context),
+                                      foregroundColor: Colors.white,
+                                      verticalLayout: false,
                                       onPressed: _resetFilters,
-                                      child: const Text('Reset Filter'),
                                     ),
                                   ),
                                 ],
@@ -426,7 +440,8 @@ class _FilterChipDropdown<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final ink = FinanceColors.slateInk(context);
+    final muted = FinanceColors.muted(context);
     return PopupMenuButton<T>(
       initialValue: value,
       onSelected: onChanged,
@@ -442,7 +457,7 @@ class _FilterChipDropdown<T> extends StatelessWidget {
         side: BorderSide(color: FinanceColors.border(context), width: 1.5),
         backgroundColor: selected
             ? FinanceColors.transferContainer(context)
-            : colors.surface.withValues(alpha: 0.75),
+            : Colors.white.withValues(alpha: 0.85),
         label: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -452,7 +467,7 @@ class _FilterChipDropdown<T> extends StatelessWidget {
                 fontWeight: FontWeight.w700,
                 color: selected
                     ? FinanceColors.onTransferContainer(context)
-                    : FinanceColors.slateInk(context),
+                    : ink,
               ),
             ),
             const SizedBox(width: 4),
@@ -461,7 +476,7 @@ class _FilterChipDropdown<T> extends StatelessWidget {
               size: 18,
               color: selected
                   ? FinanceColors.onTransferContainer(context)
-                  : FinanceColors.slateInk(context),
+                  : muted,
             ),
           ],
         ),
