@@ -91,11 +91,11 @@ IconData walletTypeIcon(String type) => switch (type) {
 };
 
 Color walletTypeBg(BuildContext context, String type) => switch (type) {
-      'cash' => FinanceColors.brutalYellow(context),
-      'bank' => FinanceColors.transferContainer(context),
-      'ewallet' => FinanceColors.incomeContainer(context),
-      _ => FinanceColors.transferContainer(context),
-    };
+  'cash' => FinanceColors.brutalYellow(context),
+  'bank' => FinanceColors.transferContainer(context),
+  'ewallet' => FinanceColors.incomeContainer(context),
+  _ => FinanceColors.transferContainer(context),
+};
 
 Color walletTypeFg(BuildContext context, String type) => switch (type) {
   'cash' => FinanceColors.slateInk(context),
